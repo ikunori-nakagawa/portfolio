@@ -1672,6 +1672,12 @@
           a.target = "_blank";
           a.rel = "noopener";
           a.setAttribute("aria-label", item.title + "の画像を拡大");
+          // GA4計測用：ここから追加
+          a.dataset.workId = item.id;
+          a.dataset.workTitle = item.title;
+          a.dataset.workCategory = item.category;
+          a.dataset.workSeries = item.series;
+          // ここまで追加
           const img = make("img");
           img.src = urlFor(item.thumb);
           img.alt = item.title + "のバナー";
